@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Estado · Práctica telc B2 Mündlicher Ausdruck</title>
+<style>
+:root{--ink:#10203a;--mut:#5f6b7a;--line:#dfe5ec;--bg:#f4f7fb;--ok:#0f6b41;--okbg:#e8f6ee;--warn:#8a5200;--warnbg:#fff6e5;--bad:#a32014;--badbg:#fdeceb;--blue:#0b5fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;font-size:15px}
+.wrap{max-width:920px;margin:0 auto;padding:22px 16px 48px}
+h1{font-size:24px;margin:0 0 4px}
+h2{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
+section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi b{display:block;font-size:24px}
+.kpi span{color:var(--mut);font-size:12.5px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.ok{background:var(--okbg);color:var(--ok)}
+.warn{background:var(--warnbg);color:var(--warn)}
+.bad{background:var(--badbg);color:var(--bad)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
+.tree{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.9;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre}
+.phase{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0}
+.phase h3{margin:0 0 4px;font-size:15px}
+.phase p{margin:4px 0;color:var(--mut)}
+.note{color:var(--mut);font-size:13px;margin-top:8px}
+code{background:#eef4ff;padding:1px 5px;border-radius:5px;font-size:12.5px}
+footer{color:var(--mut);font-size:12px;text-align:center;margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>Práctica telc B2 · Mündlicher Ausdruck</h1>
+  <p class="sub">Estado de <code>Proyectos_Web/Mündlichenpro/</code> · 1 dic 2026</p>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><b>40</b><span>días de práctica</span></div>
+  <div class="kpi"><b>80</b><span>temas (Diskussion + Problemlösung)</span></div>
+  <div class="kpi"><b>1 / 3</b><span>partes del examen oral cubiertas</span></div>
+  <div class="kpi"><b>0</b><span>resultados guardados</span></div>
+</div>
+
+<section>
+  <h2>Estructura de la carpeta</h2>
+<div class="tree">Mündlichenpro/
+├── Estudio_pedagigico./
+│   └── analisis-40-dias-practica-telc-b2.md     <span class="pill ok">leído</span>
+├── Projecto_web1/
+│   └── dia-1-telc-b2-muendlich.html             <span class="pill warn">40 días · sin guardado</span>
+└── IA_ideas/
+    ├── Conversación con Obsidian.md             <span class="pill ok">leído · rúbricas y Beschwerdebrief</span>
+    └── IA Agentes — Automatizar práctica oral.pdf <span class="pill bad">no leído</span></div>
+</section>
+
+<section>
+  <h2>Cobertura del examen oral oficial</h2>
+  <table>
+    <tr><th>Parte</th><th>En el proyecto</th><th>Estado</th></tr>
+    <tr><td>Teil 1 · Über Erfahrungen sprechen</td><td>Sin tarjetas</td><td><span class="pill bad">falta</span></td></tr>
+    <tr><td>Teil 2 · Diskussion</td><td>40 temas · 60–90 s</td><td><span class="pill warn">tiempo a confirmar</span></td></tr>
+    <tr><td>Teil 3 · Gemeinsam etwas planen</td><td>40 temas, llamados «Problemlösung» · ca. 5 min</td><td><span class="pill warn">nombre a confirmar</span></td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Qué se cumple y qué no</h2>
+  <table>
+    <tr><th>Requisito</th><th>Estado</th><th>Evidencia</th></tr>
+    <tr><td>40 días con temas distintos</td><td><span class="pill ok">cumple</span></td><td>40 tarjetas en HTML y análisis</td></tr>
+    <tr><td>Diskussion y Problemlösung en cada día</td><td><span class="pill ok">cumple</span></td><td>Ambas secciones en cada tarjeta</td></tr>
+    <tr><td>Dos Redemittel por tema</td><td><span class="pill ok">cumple</span></td><td>Visible en las tarjetas</td></tr>
+    <tr><td>Escala telc y cuatro criterios</td><td><span class="pill ok">cumple</span></td><td>Bloque de evaluación en cada tarjeta</td></tr>
+    <tr><td>Tarjetas visibles y desplegables</td><td><span class="pill ok">cumple</span></td><td>Función <code>toggleDay</code></td></tr>
+    <tr><td>Tres rúbricas solo para Mündlicher Ausdruck</td><td><span class="pill warn">parcial</span></td><td>Están en Markdown, no en HTML; totales inconsistentes</td></tr>
+    <tr><td>Feedback: fortaleza, mejora, formulación</td><td><span class="pill bad">no cumple</span></td><td>Solo hay casillas, sin campos de texto</td></tr>
+    <tr><td><b>Trazabilidad de las prácticas</b></td><td><span class="pill bad">no cumple</span></td><td>Las casillas se pierden al recargar</td></tr>
+    <tr><td>Tiempos de Diskussion coherentes</td><td><span class="pill warn">contradictorio</span></td><td>60–90 s en la práctica; ca. 5 min en el análisis</td></tr>
+    <tr><td>Nombres de archivos correctos</td><td><span class="pill warn">parcial</span></td><td><code>dia-1-…</code> tiene 40 días; typos en nombres y textos</td></tr>
+  </table>
+</section>
+
+<section>
+  <h2>Incoherencias en la puntuación</h2>
+  <table>
+    <tr><th>Fuente</th><th>Lo que dice</th></tr>
+    <tr><td>Análisis Obsidian</td><td>7 / 7 / 7 / 4 puntos por criterio (25 por parte)</td></tr>
+    <tr><td>Rúbrica 1</td><td>Escala 1–4 por criterio (máx. 16 por parte), pero «/ 22» por parte, «/ 66» y 9 extra</td></tr>
+  </table>
+  <p class="note">Hay que elegir una sola escala antes de usar la rúbrica con tu esposa.</p>
+</section>
+
+<section>
+  <h2>Replanteo en dos fases</h2>
+  <div class="phase">
+    <h3>Fase A · Trazabilidad</h3>
+    <p>Registro por práctica (fecha, duración, nivel por criterio, fortaleza, mejora, formulación) guardado en el navegador y exportado a <code>registro-practicas.csv</code> en la carpeta del Mac.</p>
+  </div>
+  <div class="phase">
+    <h3>Fase B · Contenido</h3>
+    <p>Añadir Teil 1 «Über Erfahrungen sprechen», unificar tiempos y nombres según la guía oficial, una sola escala de puntuación y volcar las rúbricas al HTML.</p>
+  </div>
+  <p class="note">Solo dos entregas de trabajo fuerte. Decisiones pendientes: si «las prácticas» son las de telc, si Diskussion va a 60–90 s o al tiempo oficial, y si Teil 1 se añade como parte nueva.</p>
+</section>
+
+<footer>Fuentes: telc Deutsch B2 (Tipps zur Prüfungsvorbereitung, Übungstest 1 de 2019) · informe completo en informe-replanteo-telc-b2.md</footer>
+
+</div>
+</body>
+</html>
