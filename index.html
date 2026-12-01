@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="de">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>Práctica telc B2 · Mündlicher Ausdruck</title>
+<title>telc B2 · Mündlicher Ausdruck – Übung</title>
 <style>
 :root{--ink:#10203a;--mut:#5f6b7a;--line:#dfe5ec;--bg:#f4f7fb;--blue:#0b5fff;--ok:#0f6b41;--okbg:#e8f6ee;--warn:#8a5200;--warnbg:#fff6e5;--bad:#a32014;--badbg:#fdeceb;--disc:#fbfcfe;--plan:#fffdf7}
 *{box-sizing:border-box}
@@ -132,79 +132,79 @@ nav.tabs button.on{color:var(--blue);background:#eef4ff}
 <div id="burst" aria-hidden="true"><div class="rays"></div><div class="ring"></div><div class="ring r2"></div><div class="orb"></div><div class="lbl"></div><div class="flash"></div></div>
 <div id="sheet" role="dialog" aria-modal="true"><div class="sh-head"><button class="sh-close ghost" id="sh-close" aria-label="Schließen">✕</button><div class="sh-title" id="sh-title"></div></div><div class="sh-body" id="sh-body"></div></div>
 <header>
-  <h1>Práctica telc B2 · Mündlicher Ausdruck</h1>
-  <p>Teil 2 Diskussion · Teil 3 Gemeinsam etwas planen · tiempos oficiales de práctica: 5 min por parte</p>
+  <h1>telc B2 · Mündlicher Ausdruck</h1>
+  <p>Teil 2 Diskussion · Teil 3 Gemeinsam etwas planen · je 5 Minuten</p>
 </header>
 
 <main>
-  <div class="banner">Teil 1 «Über Erfahrungen sprechen» no está en esta app: se practica aparte.</div>
+  <div class="banner">Teil 1 „Über Erfahrungen sprechen“ ist nicht in dieser App – er wird separat geübt.</div>
 
   <section id="v-inicio" class="view on">
     <div class="kpis">
-      <div class="kpi"><b id="k-dias">0</b><span>días practicados de 40</span></div>
-      <div class="kpi"><b id="k-ses">0</b><span>sesiones registradas</span></div>
-      <div class="kpi"><b id="k-niv">—</b><span>nivel medio (sobre 16)</span></div>
-      <div class="kpi"><b id="k-ult">—</b><span>última sesión</span></div>
+      <div class="kpi"><b id="k-dias">0</b><span>von 40 Tagen geübt</span></div>
+      <div class="kpi"><b id="k-ses">0</b><span>gespeicherte Einheiten</span></div>
+      <div class="kpi"><b id="k-niv">—</b><span>Durchschnitt (von 16)</span></div>
+      <div class="kpi"><b id="k-ult">—</b><span>letzte Einheit</span></div>
     </div>
     <div class="card">
-      <h2>Progreso de los 40 días</h2>
+      <h2>Fortschritt der 40 Tage</h2>
       <div class="bar"><i id="b-dias" style="width:0%"></i></div>
-      <p class="note" id="t-dias">Aún no hay sesiones.</p>
+      <p class="note" id="t-dias">Noch keine Einheiten.</p>
     </div>
     <div class="card">
-      <h2>Nivel por criterio (media de todas las sesiones)</h2>
+      <h2>Niveau je Kriterium (Durchschnitt aller Einheiten)</h2>
       <div id="criterios"></div>
       <p class="note" id="t-peor"></p>
     </div>
     <div class="card">
-      <h2>Sesiones por parte</h2>
+      <h2>Einheiten pro Teil</h2>
       <div class="crit"><span>Teil 2 · Diskussion</span><div class="bar"><i id="b-d" style="width:0%"></i></div><span id="n-d">0</span></div>
       <div class="crit"><span>Teil 3 · Gemeinsam etwas planen</span><div class="bar"><i id="b-p" style="width:0%"></i></div><span id="n-p">0</span></div>
     </div>
   </section>
 
   <section id="v-practica" class="view">
-    <h2>40 días · Teil 2 y Teil 3</h2>
-    <p class="note">Desliza para elegir el día y toca la tarjeta para abrir la actividad.</p>
+    <h2>40 Tage · Teil 2 und Teil 3</h2>
+    <p class="note">Wische, um einen Tag zu wählen, und tippe auf die Karte, um die Übung zu öffnen.</p>
     <div class="counter" id="counter">TAG 01 / 40</div>
     <div class="rail" id="rail"></div>
   </section>
 
   <section id="v-registro" class="view">
-    <h2>Registro de prácticas</h2>
+    <h2>Übungsprotokoll</h2>
     <div class="actions">
-      <button class="primary" data-act="export">Exportar CSV</button>
-      <button class="ghost" data-act="import">Importar CSV</button>
+      <button class="primary" data-act="export">CSV exportieren</button>
+      <button class="ghost" data-act="import">CSV importieren</button>
       <input type="file" id="file" accept=".csv,text/csv" hidden>
     </div>
     <p class="msg" id="msg-reg"></p>
     <div class="wrapx"><table>
-      <thead><tr><th>Fecha</th><th>Día</th><th>Parte</th><th>Total</th><th>Mejora</th><th>Quién observa</th><th></th></tr></thead>
+      <thead><tr><th>Datum</th><th>Tag</th><th>Teil</th><th>Gesamt</th><th>Verbesserung</th><th>Beobachter/in</th><th></th></tr></thead>
       <tbody id="tabla"></tbody>
     </table></div>
     <p class="note" id="vacio-reg"></p>
   </section>
 
   <section id="v-notas" class="view">
-    <h2>Notas del observador</h2>
-    <p class="note">Anota lo que se evidencia en cada observación. Quedan guardadas en el registro y en el CSV.</p>
+    <h2>Beobachtungsnotizen</h2>
+    <p class="note">Notiere, was bei jeder Beobachtung auffällt. Die Notizen werden im Protokoll und im CSV gespeichert.</p>
     <div class="card">
       <div class="form">
         <div class="grid2">
-          <label>Día
+          <label>Tag
             <select id="n-dia"></select>
           </label>
-          <label>Parte
+          <label>Teil
             <select id="n-parte">
               <option value="D">Teil 2 · Diskussion</option>
               <option value="P">Teil 3 · Gemeinsam etwas planen</option>
-              <option value="G">General</option>
+              <option value="G">Allgemein</option>
             </select>
           </label>
         </div>
-        <label>Quién observa<input id="n-obs" placeholder="Nombre"></label>
-        <label>Observación<textarea id="n-texto" rows="4" placeholder="Qué se evidencia: fortaleza, fallo, frase concreta…"></textarea></label>
-        <div><button class="primary" data-act="guardar-nota">Guardar nota</button></div>
+        <label>Beobachter/in<input id="n-obs" placeholder="Name"></label>
+        <label>Beobachtung<textarea id="n-texto" rows="4" placeholder="Was fällt auf: Stärke, Fehler, konkreter Satz …"></textarea></label>
+        <div><button class="primary" data-act="guardar-nota">Notiz speichern</button></div>
         <p class="msg" id="msg-nota"></p>
       </div>
     </div>
@@ -213,10 +213,10 @@ nav.tabs button.on{color:var(--blue);background:#eef4ff}
 </main>
 
 <nav class="tabs">
-  <button data-v="v-inicio" class="on">Inicio</button>
-  <button data-v="v-practica">Práctica</button>
-  <button data-v="v-registro">Registro</button>
-  <button data-v="v-notas">Notas</button>
+  <button data-v="v-inicio" class="on">Start</button>
+  <button data-v="v-practica">Übung</button>
+  <button data-v="v-registro">Protokoll</button>
+  <button data-v="v-notas">Notizen</button>
 </nav>
 
 <script>
@@ -301,7 +301,7 @@ function renderInicio(){
   $("#k-niv").textContent = s.length ? (s.reduce((a,r)=>a+r.total,0)/s.length).toFixed(1) : "—";
   $("#k-ult").textContent = s.length ? s.map(r=>r.fecha).sort().pop() : "—";
   $("#b-dias").style.width = (dias/40*100) + "%";
-  $("#t-dias").textContent = s.length ? `${dias} de 40 días con al menos una sesión.` : "Aún no hay sesiones.";
+  $("#t-dias").textContent = s.length ? `${dias} von 40 Tagen mit mindestens einer Einheit.` : "Noch keine Einheiten.";
 
   const med = k => s.length ? s.reduce((a,r)=>a+r[k],0)/s.length : 0;
   const crit = CRIT.map(([k,l]) => ({k,l,m:med(k)}));
@@ -311,7 +311,7 @@ function renderInicio(){
       <span>${s.length ? c.m.toFixed(1) : "—"}</span></div>`).join("");
   if (s.length){
     const peor = crit.reduce((a,b)=> b.m < a.m ? b : a);
-    $("#t-peor").textContent = `Criterio más débil: ${peor.l}. Empieza por ahí en la próxima sesión.`;
+    $("#t-peor").textContent = `Schwächstes Kriterium: ${peor.l}. Beginne beim nächsten Mal damit.`;
   } else { $("#t-peor").textContent = ""; }
 
   const nD = s.filter(r=>r.parte==="D").length, nP = s.filter(r=>r.parte==="P").length;
@@ -330,10 +330,10 @@ function bloque(d, p){
   const tema = disc ? d[1] : d[4];
   const red = disc ? [d[2],d[3]] : [d[5],d[6]];
   const etiq = disc ? "Teil 2 · Diskussion" : "Teil 3 · Gemeinsam etwas planen";
-  const opts = `<option value="">— elegir —</option>` + LEVELS.map(([v,t]) => `<option value="${v}">${v} · ${t}</option>`).join("");
+  const opts = `<option value="">— wählen —</option>` + LEVELS.map(([v,t]) => `<option value="${v}">${v} · ${t}</option>`).join("");
   return `
   <div class="part ${disc?'disc':'plan'}" data-day="${d[0]}" data-parte="${p}" data-dur="0">
-    <span class="mini">${etiq} · 5 min</span>
+    <span class="mini">${etiq} · 5 Min.</span>
     <p class="topic">${esc(tema)}</p>
     <div class="chips">${red.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
     <div class="timer">
@@ -344,12 +344,12 @@ function bloque(d, p){
       <div class="grid2">
         ${CRIT.map(([k,l]) => `<label>${l}<select name="${k}">${opts}</select></label>`).join("")}
       </div>
-      <label>Fortaleza<input name="fortaleza"></label>
-      <label>Mejora<input name="mejora"></label>
-      <label>Formulación concreta para la próxima vez<input name="formulacion"></label>
-      <label>Observación<textarea name="texto" rows="2"></textarea></label>
-      <label>Quién observa<input name="observador" class="obs"></label>
-      <div><button class="primary" data-act="guardar">Guardar evaluación</button></div>
+      <label>Stärke<input name="fortaleza"></label>
+      <label>Verbesserung<input name="mejora"></label>
+      <label>Konkrete Formulierung für das nächste Mal<input name="formulacion"></label>
+      <label>Beobachtung<textarea name="texto" rows="2"></textarea></label>
+      <label>Beobachter/in<input name="observador" class="obs"></label>
+      <div><button class="primary" data-act="guardar">Bewertung speichern</button></div>
       <p class="msg"></p>
     </div>
   </div>`;
@@ -361,7 +361,7 @@ function renderPractica(){
       <span class="dtag">TAG ${pad(d[0])}</span>
       <span class="dimg" aria-hidden="true">${EMOJI[i]}</span>
       <span class="dtopic">${esc(d[1])}</span>
-      <span class="dfoot"><span>Toca para abrir</span><span class="dprog">${partesHechas(d[0])}/2</span></span>
+      <span class="dfoot"><span>Zum Öffnen tippen</span><span class="dprog">${partesHechas(d[0])}/2</span></span>
     </button>`;
   }).join("");
   efectoRail();
@@ -423,10 +423,10 @@ function toggleTimer(btn){
   blk._inicio = Date.now();
   let left = sec;
   lab.textContent = fmt(left);
-  btn.textContent = "■ Parar";
+  btn.textContent = "■ Stopp";
   blk._t = setInterval(() => {
     left--;
-    lab.textContent = left > 0 ? fmt(left) : "¡Tiempo!";
+    lab.textContent = left > 0 ? fmt(left) : "Zeit!";
     if (left <= 0) parar(blk, btn, true);
   }, 1000);
 }
@@ -436,13 +436,13 @@ function parar(blk, btn, fin){
   const usado = Math.min(sec, Math.round((Date.now() - blk._inicio)/1000));
   blk.dataset.dur = usado;
   btn.textContent = "▶ 5:00";
-  blk.querySelector(".tlabel").textContent = fin ? "Tiempo usado: 5:00" : "Tiempo usado: " + fmt(usado);
+  blk.querySelector(".tlabel").textContent = fin ? "Benötigte Zeit: 5:00" : "Benötigte Zeit: " + fmt(usado);
 }
 function guardarEvaluacion(blk){
   const v = name => blk.querySelector(`[name="${name}"]`).value.trim();
   const niveles = CRIT.map(([k]) => blk.querySelector(`[name="${k}"]`).value);
   const msg = blk.querySelector(".msg");
-  if (niveles.some(x => !x)){ msg.style.color = "var(--bad)"; msg.textContent = "Elige un nivel en los cuatro criterios."; return; }
+  if (niveles.some(x => !x)){ msg.style.color = "var(--bad)"; msg.textContent = "Wähle für alle vier Kriterien eine Stufe."; return; }
   const n = niveles.map(Number);
   const reg = {
     tipo:"sesion", id:uid(), fecha:hoy(), dia:+blk.dataset.day, parte:blk.dataset.parte,
@@ -455,7 +455,7 @@ function guardarEvaluacion(blk){
   blk.querySelectorAll("select").forEach(s => s.value = "");
   blk.querySelectorAll("input[name=fortaleza],input[name=mejora],input[name=formulacion],textarea").forEach(i => i.value = "");
   blk.dataset.dur = 0; blk.querySelector(".tlabel").textContent = "";
-  msg.style.color = "var(--ok)"; msg.textContent = `Guardado · total ${reg.total}/16.`;
+  msg.style.color = "var(--ok)"; msg.textContent = `Gespeichert · Gesamt ${reg.total}/16.`;
   actualizarPill(reg.dia);
 }
 
@@ -466,9 +466,9 @@ function renderRegistro(){
     <tr>
       <td>${r.fecha}</td><td>${r.dia}</td><td>${r.parte==="D"?"Teil 2":"Teil 3"}</td>
       <td>${r.total}/16</td><td>${esc(r.mejora)}</td><td>${esc(r.observador)}</td>
-      <td><button class="small danger" data-act="borrar" data-id="${r.id}">Borrar</button></td>
+      <td><button class="small danger" data-act="borrar" data-id="${r.id}">Löschen</button></td>
     </tr>`).join("");
-  $("#vacio-reg").textContent = s.length ? `${s.length} sesiones registradas.` : "Aún no hay sesiones. Guarda una evaluación en Práctica.";
+  $("#vacio-reg").textContent = s.length ? `${s.length} Einheiten gespeichert.` : "Noch keine Einheiten. Speichere eine Bewertung unter „Übung“.";
 }
 const csvCelda = x => `"${String(x ?? "").replace(/"/g,'""')}"`;
 function exportarCSV(){
@@ -479,9 +479,9 @@ function exportarCSV(){
   const texto = "﻿" + [CSV_HEAD.join(";"), ...filas].join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([texto], {type:"text/csv;charset=utf-8"}));
-  a.download = `registro-practicas-${hoy()}.csv`;
+  a.download = `uebungsprotokoll-${hoy()}.csv`;
   a.click();
-  $("#msg-reg").textContent = `Exportado: ${R.length} registros.`;
+  $("#msg-reg").textContent = `Exportiert: ${R.length} Einträge.`;
 }
 function parseCSV(t){
   const filas = []; let fila = [], campo = "", q = false;
@@ -521,7 +521,7 @@ function importarCSV(file){
       R.push(r); ids.add(o.id); nuevos++;
     });
     guardarDatos();
-    $("#msg-reg").textContent = `Importados ${nuevos} registros nuevos.`;
+    $("#msg-reg").textContent = `${nuevos} neue Einträge importiert.`;
     renderRegistro(); DAYS.forEach(d => actualizarPill(d[0]));
   };
   lector.readAsText(file, "UTF-8");
@@ -529,32 +529,32 @@ function importarCSV(file){
 
 /* ---------- Notas ---------- */
 function llenarDias(){
-  $("#n-dia").innerHTML = `<option value="0">General</option>` + DAYS.map(d => `<option value="${d[0]}">TAG ${pad(d[0])}</option>`).join("");
+  $("#n-dia").innerHTML = `<option value="0">Allgemein</option>` + DAYS.map(d => `<option value="${d[0]}">TAG ${pad(d[0])}</option>`).join("");
   $("#n-obs").value = localStorage.getItem("telc-b2-obs") || "";
 }
 function renderNotas(){
   const notas = R.filter(r => r.tipo === "nota").sort((a,b)=> (b.fecha+b.id).localeCompare(a.fecha+a.id));
-  const parteTxt = {D:"Teil 2",P:"Teil 3",G:"General"};
+  const parteTxt = {D:"Teil 2",P:"Teil 3",G:"Allgemein"};
   $("#lista-notas").innerHTML = notas.map(n => `
     <div class="card">
-      <div class="note">${n.fecha} · ${n.dia ? "TAG " + pad(n.dia) : "General"} · ${parteTxt[n.parte] || ""} · ${esc(n.observador)}</div>
+      <div class="note">${n.fecha} · ${n.dia ? "TAG " + pad(n.dia) : "Allgemein"} · ${parteTxt[n.parte] || ""} · ${esc(n.observador)}</div>
       <p style="margin:6px 0 8px;white-space:pre-wrap">${esc(n.texto)}</p>
-      <button class="small danger" data-act="borrar" data-id="${n.id}">Borrar</button>
-    </div>`).join("") || `<p class="note">Aún no hay notas.</p>`;
+      <button class="small danger" data-act="borrar" data-id="${n.id}">Löschen</button>
+    </div>`).join("") || `<p class="note">Noch keine Notizen.</p>`;
 }
 function guardarNota(){
   const texto = $("#n-texto").value.trim();
-  if (!texto){ $("#msg-nota").style.color = "var(--bad)"; $("#msg-nota").textContent = "Escribe una observación."; return; }
+  if (!texto){ $("#msg-nota").style.color = "var(--bad)"; $("#msg-nota").textContent = "Schreibe eine Beobachtung."; return; }
   const obs = $("#n-obs").value.trim();
   R.push({tipo:"nota", id:uid(), fecha:hoy(), dia:+$("#n-dia").value, parte:$("#n-parte").value, observador:obs, texto});
   if (obs) localStorage.setItem("telc-b2-obs", obs);
   guardarDatos();
   $("#n-texto").value = "";
-  $("#msg-nota").style.color = "var(--ok)"; $("#msg-nota").textContent = "Nota guardada.";
+  $("#msg-nota").style.color = "var(--ok)"; $("#msg-nota").textContent = "Notiz gespeichert.";
   renderNotas();
 }
 function borrar(id){
-  if (!confirm("¿Borrar este registro?")) return;
+  if (!confirm("Diesen Eintrag löschen?")) return;
   R = R.filter(r => r.id !== id); guardarDatos();
   renderRegistro(); renderNotas(); DAYS.forEach(d => actualizarPill(d[0]));
 }
