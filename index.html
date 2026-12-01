@@ -2,117 +2,470 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Estado · Práctica telc B2 Mündlicher Ausdruck</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Práctica telc B2 · Mündlicher Ausdruck</title>
 <style>
-:root{--ink:#10203a;--mut:#5f6b7a;--line:#dfe5ec;--bg:#f4f7fb;--ok:#0f6b41;--okbg:#e8f6ee;--warn:#8a5200;--warnbg:#fff6e5;--bad:#a32014;--badbg:#fdeceb;--blue:#0b5fff}
+:root{--ink:#10203a;--mut:#5f6b7a;--line:#dfe5ec;--bg:#f4f7fb;--blue:#0b5fff;--ok:#0f6b41;--okbg:#e8f6ee;--warn:#8a5200;--warnbg:#fff6e5;--bad:#a32014;--badbg:#fdeceb;--disc:#fbfcfe;--plan:#fffdf7}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.45;font-size:15px}
-.wrap{max-width:920px;margin:0 auto;padding:22px 16px 48px}
-h1{font-size:24px;margin:0 0 4px}
-h2{font-size:17px;margin:0 0 10px}
-.sub{color:var(--mut);margin:0 0 18px;font-size:14px}
-section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
-@media(min-width:720px){.kpis{grid-template-columns:repeat(4,1fr)}}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;font-size:15px;line-height:1.45}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 16px}
+header h1{font-size:19px;margin:0}
+header p{margin:3px 0 0;color:var(--mut);font-size:13px}
+main{max-width:860px;margin:0 auto;padding:14px 14px 92px}
+.view{display:none}.view.on{display:block}
+h2{font-size:17px;margin:4px 0 10px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
-.kpi b{display:block;font-size:24px}
+.kpi b{display:block;font-size:22px}
 .kpi span{color:var(--mut);font-size:12.5px}
-.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;padding:4px 9px;border-radius:999px;white-space:nowrap}
-.ok{background:var(--okbg);color:var(--ok)}
-.warn{background:var(--warnbg);color:var(--warn)}
-.bad{background:var(--badbg);color:var(--bad)}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:var(--mut);font-size:12px;text-transform:uppercase;letter-spacing:.04em;font-weight:700}
-.tree{font-family:ui-monospace,Menlo,monospace;font-size:13px;line-height:1.9;background:#fbfcfe;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;white-space:pre}
-.phase{border-left:4px solid var(--blue);padding:4px 0 4px 12px;margin:10px 0}
-.phase h3{margin:0 0 4px;font-size:15px}
-.phase p{margin:4px 0;color:var(--mut)}
-.note{color:var(--mut);font-size:13px;margin-top:8px}
-code{background:#eef4ff;padding:1px 5px;border-radius:5px;font-size:12.5px}
-footer{color:var(--mut);font-size:12px;text-align:center;margin-top:18px}
+.bar{height:10px;background:#e9eef5;border-radius:99px;overflow:hidden;margin:6px 0 10px}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:99px}
+.crit{display:grid;grid-template-columns:150px 1fr 56px;gap:8px;align-items:center;margin:7px 0;font-size:14px}
+.crit .bar{margin:0}
+.pill{display:inline-block;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.03em;padding:4px 9px;border-radius:999px;white-space:nowrap;background:#eef2f7;color:var(--mut)}
+.pill.ok{background:var(--okbg);color:var(--ok)}
+.pill.warn{background:var(--warnbg);color:var(--warn)}
+.pill.bad{background:var(--badbg);color:var(--bad)}
+.note{color:var(--mut);font-size:13px}
+.banner{background:var(--warnbg);color:var(--warn);border-radius:12px;padding:10px 12px;font-size:13.5px;margin-bottom:12px}
+details.day{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+details.day summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:12px 14px}
+details.day summary::-webkit-details-marker{display:none}
+.tag{background:var(--blue);color:#fff;font-weight:800;font-size:12px;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.dt{flex:1;font-weight:700;font-size:14px;line-height:1.3}
+.part{padding:13px 14px;border-top:1px solid var(--line)}
+.part.disc{background:var(--disc)}
+.part.plan{background:var(--plan)}
+.mini{display:inline-block;font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;padding:4px 8px;border-radius:999px;background:#eef4ff;color:#0b4bd0;margin-bottom:6px}
+.plan .mini{background:#fff1d6;color:#8a5200}
+.topic{font-size:16px;font-weight:800;margin:6px 0 8px;line-height:1.35}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px;font-size:12.5px}
+.timer{display:flex;align-items:center;gap:10px;margin:6px 0 10px}
+.timer .tlabel{font-weight:700;font-variant-numeric:tabular-nums;color:var(--mut)}
+button{font:inherit;border:0;border-radius:11px;padding:10px 14px;cursor:pointer;background:#eef2f7;color:var(--ink)}
+button.primary{background:var(--blue);color:#fff;font-weight:700}
+button.ghost{background:#fff;border:1px solid var(--line)}
+button.danger{background:var(--badbg);color:var(--bad)}
+button.small{padding:6px 10px;font-size:13px}
+.form{display:grid;gap:9px;margin-top:8px}
+.form label{display:grid;gap:4px;font-size:13px;color:var(--mut);font-weight:600}
+input,select,textarea{font:inherit;font-size:15px;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;width:100%}
+textarea{resize:vertical}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:8px 9px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f7f9fc;color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em}
+.wrapx{overflow-x:auto}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.msg{font-size:13px;color:var(--ok);min-height:18px;margin-top:4px}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+nav.tabs button{background:none;color:var(--mut);font-size:12.5px;padding:8px 4px;font-weight:600}
+nav.tabs button.on{color:var(--blue);background:#eef4ff}
 </style>
 </head>
 <body>
-<div class="wrap">
-
 <header>
   <h1>Práctica telc B2 · Mündlicher Ausdruck</h1>
-  <p class="sub">Estado de <code>Proyectos_Web/Mündlichenpro/</code> · 1 dic 2026</p>
+  <p>Teil 2 Diskussion · Teil 3 Gemeinsam etwas planen · tiempos oficiales de práctica: 5 min por parte</p>
 </header>
 
-<div class="kpis">
-  <div class="kpi"><b>40</b><span>días de práctica</span></div>
-  <div class="kpi"><b>80</b><span>temas (Diskussion + Problemlösung)</span></div>
-  <div class="kpi"><b>1 / 3</b><span>partes del examen oral cubiertas</span></div>
-  <div class="kpi"><b>0</b><span>resultados guardados</span></div>
-</div>
+<main>
+  <div class="banner">Teil 1 «Über Erfahrungen sprechen» no está en esta app: se practica aparte.</div>
 
-<section>
-  <h2>Estructura de la carpeta</h2>
-<div class="tree">Mündlichenpro/
-├── Estudio_pedagigico./
-│   └── analisis-40-dias-practica-telc-b2.md     <span class="pill ok">leído</span>
-├── Projecto_web1/
-│   └── dia-1-telc-b2-muendlich.html             <span class="pill warn">40 días · sin guardado</span>
-└── IA_ideas/
-    ├── Conversación con Obsidian.md             <span class="pill ok">leído · rúbricas y Beschwerdebrief</span>
-    └── IA Agentes — Automatizar práctica oral.pdf <span class="pill bad">no leído</span></div>
-</section>
+  <section id="v-inicio" class="view on">
+    <div class="kpis">
+      <div class="kpi"><b id="k-dias">0</b><span>días practicados de 40</span></div>
+      <div class="kpi"><b id="k-ses">0</b><span>sesiones registradas</span></div>
+      <div class="kpi"><b id="k-niv">—</b><span>nivel medio (sobre 16)</span></div>
+      <div class="kpi"><b id="k-ult">—</b><span>última sesión</span></div>
+    </div>
+    <div class="card">
+      <h2>Progreso de los 40 días</h2>
+      <div class="bar"><i id="b-dias" style="width:0%"></i></div>
+      <p class="note" id="t-dias">Aún no hay sesiones.</p>
+    </div>
+    <div class="card">
+      <h2>Nivel por criterio (media de todas las sesiones)</h2>
+      <div id="criterios"></div>
+      <p class="note" id="t-peor"></p>
+    </div>
+    <div class="card">
+      <h2>Sesiones por parte</h2>
+      <div class="crit"><span>Teil 2 · Diskussion</span><div class="bar"><i id="b-d" style="width:0%"></i></div><span id="n-d">0</span></div>
+      <div class="crit"><span>Teil 3 · Gemeinsam etwas planen</span><div class="bar"><i id="b-p" style="width:0%"></i></div><span id="n-p">0</span></div>
+    </div>
+  </section>
 
-<section>
-  <h2>Cobertura del examen oral oficial</h2>
-  <table>
-    <tr><th>Parte</th><th>En el proyecto</th><th>Estado</th></tr>
-    <tr><td>Teil 1 · Über Erfahrungen sprechen</td><td>Sin tarjetas</td><td><span class="pill bad">falta</span></td></tr>
-    <tr><td>Teil 2 · Diskussion</td><td>40 temas · 60–90 s</td><td><span class="pill warn">tiempo a confirmar</span></td></tr>
-    <tr><td>Teil 3 · Gemeinsam etwas planen</td><td>40 temas, llamados «Problemlösung» · ca. 5 min</td><td><span class="pill warn">nombre a confirmar</span></td></tr>
-  </table>
-</section>
+  <section id="v-practica" class="view">
+    <h2>40 días · Teil 2 y Teil 3</h2>
+    <p class="note">Abre un día, practica cada parte con su temporizador y guarda la evaluación. Cada guardado queda en el registro.</p>
+    <div id="lista"></div>
+  </section>
 
-<section>
-  <h2>Qué se cumple y qué no</h2>
-  <table>
-    <tr><th>Requisito</th><th>Estado</th><th>Evidencia</th></tr>
-    <tr><td>40 días con temas distintos</td><td><span class="pill ok">cumple</span></td><td>40 tarjetas en HTML y análisis</td></tr>
-    <tr><td>Diskussion y Problemlösung en cada día</td><td><span class="pill ok">cumple</span></td><td>Ambas secciones en cada tarjeta</td></tr>
-    <tr><td>Dos Redemittel por tema</td><td><span class="pill ok">cumple</span></td><td>Visible en las tarjetas</td></tr>
-    <tr><td>Escala telc y cuatro criterios</td><td><span class="pill ok">cumple</span></td><td>Bloque de evaluación en cada tarjeta</td></tr>
-    <tr><td>Tarjetas visibles y desplegables</td><td><span class="pill ok">cumple</span></td><td>Función <code>toggleDay</code></td></tr>
-    <tr><td>Tres rúbricas solo para Mündlicher Ausdruck</td><td><span class="pill warn">parcial</span></td><td>Están en Markdown, no en HTML; totales inconsistentes</td></tr>
-    <tr><td>Feedback: fortaleza, mejora, formulación</td><td><span class="pill bad">no cumple</span></td><td>Solo hay casillas, sin campos de texto</td></tr>
-    <tr><td><b>Trazabilidad de las prácticas</b></td><td><span class="pill bad">no cumple</span></td><td>Las casillas se pierden al recargar</td></tr>
-    <tr><td>Tiempos de Diskussion coherentes</td><td><span class="pill warn">contradictorio</span></td><td>60–90 s en la práctica; ca. 5 min en el análisis</td></tr>
-    <tr><td>Nombres de archivos correctos</td><td><span class="pill warn">parcial</span></td><td><code>dia-1-…</code> tiene 40 días; typos en nombres y textos</td></tr>
-  </table>
-</section>
+  <section id="v-registro" class="view">
+    <h2>Registro de prácticas</h2>
+    <div class="actions">
+      <button class="primary" data-act="export">Exportar CSV</button>
+      <button class="ghost" data-act="import">Importar CSV</button>
+      <input type="file" id="file" accept=".csv,text/csv" hidden>
+    </div>
+    <p class="msg" id="msg-reg"></p>
+    <div class="wrapx"><table>
+      <thead><tr><th>Fecha</th><th>Día</th><th>Parte</th><th>Total</th><th>Mejora</th><th>Quién observa</th><th></th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table></div>
+    <p class="note" id="vacio-reg"></p>
+  </section>
 
-<section>
-  <h2>Incoherencias en la puntuación</h2>
-  <table>
-    <tr><th>Fuente</th><th>Lo que dice</th></tr>
-    <tr><td>Análisis Obsidian</td><td>7 / 7 / 7 / 4 puntos por criterio (25 por parte)</td></tr>
-    <tr><td>Rúbrica 1</td><td>Escala 1–4 por criterio (máx. 16 por parte), pero «/ 22» por parte, «/ 66» y 9 extra</td></tr>
-  </table>
-  <p class="note">Hay que elegir una sola escala antes de usar la rúbrica con tu esposa.</p>
-</section>
+  <section id="v-notas" class="view">
+    <h2>Notas del observador</h2>
+    <p class="note">Anota lo que se evidencia en cada observación. Quedan guardadas en el registro y en el CSV.</p>
+    <div class="card">
+      <div class="form">
+        <div class="grid2">
+          <label>Día
+            <select id="n-dia"></select>
+          </label>
+          <label>Parte
+            <select id="n-parte">
+              <option value="D">Teil 2 · Diskussion</option>
+              <option value="P">Teil 3 · Gemeinsam etwas planen</option>
+              <option value="G">General</option>
+            </select>
+          </label>
+        </div>
+        <label>Quién observa<input id="n-obs" placeholder="Nombre"></label>
+        <label>Observación<textarea id="n-texto" rows="4" placeholder="Qué se evidencia: fortaleza, fallo, frase concreta…"></textarea></label>
+        <div><button class="primary" data-act="guardar-nota">Guardar nota</button></div>
+        <p class="msg" id="msg-nota"></p>
+      </div>
+    </div>
+    <div id="lista-notas"></div>
+  </section>
+</main>
 
-<section>
-  <h2>Replanteo en dos fases</h2>
-  <div class="phase">
-    <h3>Fase A · Trazabilidad</h3>
-    <p>Registro por práctica (fecha, duración, nivel por criterio, fortaleza, mejora, formulación) guardado en el navegador y exportado a <code>registro-practicas.csv</code> en la carpeta del Mac.</p>
-  </div>
-  <div class="phase">
-    <h3>Fase B · Contenido</h3>
-    <p>Añadir Teil 1 «Über Erfahrungen sprechen», unificar tiempos y nombres según la guía oficial, una sola escala de puntuación y volcar las rúbricas al HTML.</p>
-  </div>
-  <p class="note">Solo dos entregas de trabajo fuerte. Decisiones pendientes: si «las prácticas» son las de telc, si Diskussion va a 60–90 s o al tiempo oficial, y si Teil 1 se añade como parte nueva.</p>
-</section>
+<nav class="tabs">
+  <button data-v="v-inicio" class="on">Inicio</button>
+  <button data-v="v-practica">Práctica</button>
+  <button data-v="v-registro">Registro</button>
+  <button data-v="v-notas">Notas</button>
+</nav>
 
-<footer>Fuentes: telc Deutsch B2 (Tipps zur Prüfungsvorbereitung, Übungstest 1 de 2019) · informe completo en informe-replanteo-telc-b2.md</footer>
+<script>
+/* Días: [n, D tema, D Redemittel 1, D Redemittel 2, P tema, P Redemittel 1, P Redemittel 2]
+   Teil 2 = Diskussion. Teil 3 = Gemeinsam etwas planen (antes "Problemlösung"). */
+const DAYS = [
+[1,"Sollte man mehr zu Fuß gehen oder Fahrrad fahren?","Ich finde es sinnvoll, weil …","Zum Beispiel könnte man …","Ihr Mitbewohner macht nachts viel Lärm. Findet eine faire Lösung.","Wir könnten …","Ein Mittelweg wäre …"],
+[2,"Ist es besser, früh aufzustehen oder spät ins Bett zu gehen?","Meiner Meinung nach …","Ein Vorteil davon ist, dass …","Eure WG hat zu hohe Stromkosten. Findet eine praktikable Lösung.","Ich schlage vor, dass wir …","Das könnte helfen, weil …"],
+[3,"Sollte man in Restaurants mehr vegetarische Gerichte anbieten?","Ich bin der Auffassung, dass …","Ein wichtiger Grund ist, dass …","Ihr wollt gemeinsam kochen, aber niemand hat Zeit. Findet eine Lösung.","Wir könnten …","Was hältst du davon, wenn …?"],
+[4,"Ist es sinnvoll, jeden Tag Sport zu machen?","Aus meiner Sicht …","Zum Beispiel …","Euer WLAN ist zu langsam. Findet eine Lösung.","Eine mögliche Lösung wäre …","Das hätte den Vorteil, dass …"],
+[5,"Sollte man im Supermarkt weniger Plastik verwenden?","Ich sehe das positiv, weil …","Ein möglicher Nachteil wäre …","Ihr wollt am Wochenende etwas unternehmen, aber das Budget ist klein.","Wir könnten …","Ein günstiger Vorschlag wäre …"],
+[6,"Sind Haustiere in kleinen Wohnungen problematisch?","Meiner Meinung nach …","Allerdings muss man bedenken, dass …","Euer Freund möchte umziehen und braucht Hilfe. Plant die Unterstützung.","Wir könnten zunächst …","Ich übernehme gern …"],
+[7,"Ist es besser, Bücher auf Papier oder digital zu lesen?","Ich bevorzuge …, weil …","Ein Nachteil ist jedoch …","Ihr wollt ein Geburtstagsfest organisieren. Plant es gemeinsam.","Ich schlage vor, dass wir …","Wer könnte … übernehmen?"],
+[8,"Sollte man Handys beim Essen weglegen?","Ich finde das wichtig, weil …","Zum Beispiel …","Euer Mitbewohner vergisst oft den Müll rauszubringen. Findet eine Lösung.","Wir könnten …","Ein fairer Kompromiss wäre …"],
+[9,"Ist Kaffee gesünder als Energydrinks?","Aus meiner Sicht …","Ein wichtiger Unterschied ist, dass …","Ihr wollt mehr Sport machen, aber die Motivation fehlt. Findet eine Lösung.","Wir könnten …","Das würde funktionieren, weil …"],
+[10,"Sollte man in der Stadt mehr Grünflächen schaffen?","Ich bin dafür, weil …","Das würde zum Beispiel …","Eure Küche ist ständig unordentlich. Findet eine Regel.","Ich schlage vor, dass wir …","Ein Mittelweg wäre …"],
+[11,"Sollte man im öffentlichen Nahverkehr Haustiere kostenlos mitnehmen dürfen?","Ich bin der Auffassung, dass …","Allerdings könnte das problematisch sein, weil …","Ihr plant einen Ausflug mit der Sprachschule. Entscheidet über Ziel, Transport und Budget.","Wir könnten …","Was hältst du davon, wenn …?"],
+[12,"Sind soziale Medien eher ein Segen oder ein Fluch?","Einerseits …, andererseits …","Meiner Meinung nach …","Ihr wollt ein mehrsprachiges Fest an eurer Sprachschule organisieren. Plant das Programm.","Eine mögliche Lösung wäre …","Ich übernehme gern …"],
+[13,"Sollte man Handys in Schulen verbieten?","Ich sehe das kritisch, weil …","Ein möglicher Kompromiss wäre …","Ihr sollt einen Schreibwettbewerb planen. Entscheidet Thema, Preise und Zeitplan.","Wir könnten …","Ein sinnvoller Vorschlag wäre …"],
+[14,"Ist Homeoffice für die meisten Berufe sinnvoll?","Aus meiner Sicht …","Ein wichtiger Vorteil ist, dass …","Ihr wollt ehemalige Kursteilnehmer nach einem Jahr treffen. Plant das Wochenende.","Ich schlage vor, dass wir …","Das wäre praktisch, weil …"],
+[15,"Sollte die Vier-Tage-Woche eingeführt werden?","Ich bin der Auffassung, dass …","Allerdings …","Ihr wollt einer Schule einen Infotag über Berufe organisieren. Plant die Aktivitäten.","Wir könnten …","Wer könnte …?"],
+[16,"Sind vegane Ernährung und Klimaschutz verbunden?","Ich finde …, weil …","Zum Beispiel …","Ihr sollt einen Gesundheitstag planen. Entscheidet über Vorträge, Beratung und Ernährung.","Eine mögliche Lösung wäre …","Das könnte funktionieren, weil …"],
+[17,"Sollte man Fleisch stärker besteuern?","Ich sehe das unterschiedlich, weil …","Ein möglicher Nachteil wäre …","Ihr wollt eine Sportveranstaltung für Kinder organisieren. Plant das Programm.","Wir könnten …","Ein möglicher Kompromiss wäre …"],
+[18,"Sind Schönheitsoperationen problematisch?","Meiner Meinung nach …","Allerdings …","Ihr wollt eine Reise durch Deutschland für Seniorinnen und Senioren planen. Entscheidet Route und Aktivitäten.","Ich schlage vor, dass wir …","Das wäre geeignet, weil …"],
+[19,"Sollte man Rauchen in öffentlichen Räumen stärker verbieten?","Ich bin dafür, weil …","Ein Einwand wäre jedoch …","Ihr wollt ein Software-Seminar organisieren. Plant Inhalte, Referenten und Zeitplan.","Wir könnten …","Was hältst du davon, wenn …?"],
+[20,"Sind Markenprodukte ihr Geld wert?","Aus meiner Sicht …","Zum Beispiel …","In eurer Firma gibt es häufig Konflikte im Team. Findet eine Lösung.","Eine mögliche Lösung wäre …","Das könnte helfen, weil …"],
+[21,"Sollte man Bargeld abschaffen?","Ich sehe das kritisch, weil …","Ein Vorteil wäre allerdings …","In einem Restaurant gibt es lange Wartezeiten. Findet eine praktische Lösung.","Wir könnten …","Ein Mittelweg wäre …"],
+[22,"Sind Nahrungsergänzungsmittel wirklich notwendig?","Meiner Meinung nach …","Ein wichtiger Grund ist, dass …","In einem Büro ist der Drucker ständig kaputt. Findet eine Lösung.","Ich schlage vor, dass wir …","Das hätte den Vorteil, dass …"],
+[23,"Sollte man Gewaltspiele für Jugendliche verbieten?","Ich bin der Auffassung, dass …","Allerdings …","In einem Hotel beschweren sich Gäste über das WLAN und das Frühstück. Findet eine Lösung.","Wir könnten …","Ein möglicher Kompromiss wäre …"],
+[24,"Sind künstliche Intelligenz und Automatisierung eine Gefahr für Arbeitsplätze?","Einerseits …, andererseits …","Meiner Meinung nach …","In einer Schule fehlt Geld für außerschulische Aktivitäten. Findet eine Lösung.","Eine mögliche Lösung wäre …","Das könnte funktionieren, weil …"],
+[25,"Sollte man mehr für den Klimaschutz tun?","Ich finde das notwendig, weil …","Zum Beispiel könnte man …","In eurer Stadt gibt es zu wenig bezahlbaren Wohnraum. Entwickelt einen Plan.","Wir könnten zunächst …","Ein möglicher Kompromiss wäre …"],
+[26,"Sollte man Privatfahrzeuge aus Innenstädten verbannen?","Ich sehe das positiv, weil …","Allerdings braucht es dann …","In eurer Stadt steigen die Verkehrsstaus und die Luftverschmutzung. Findet Lösungen.","Ich schlage vor, dass wir …","Das wäre sinnvoll, weil …"],
+[27,"Sollte man Flüge innerhalb Europas stärker besteuern?","Ich bin dafür, weil …","Ein möglicher Nachteil wäre …","Eine Schule möchte den digitalen Unterricht verbessern, hat aber wenig Budget. Plant Maßnahmen.","Wir könnten …","Ein Mittelweg wäre …"],
+[28,"Sollte man Gleichberechtigung durch Gesetze stärker fördern?","Ich bin der Auffassung, dass …","Ein Beispiel dafür wäre …","In einem Unternehmen wollen viele Mitarbeiter Homeoffice, aber der Chef ist dagegen. Findet eine Lösung.","Eine mögliche Lösung wäre …","Das könnte beide Seiten zufriedenstellen, weil …"],
+[29,"Sollte man bis 75 arbeiten, um die Renten zu sichern?","Ich sehe das kritisch, weil …","Allerdings …","In eurem Stadtteil gibt es Probleme mit Müll und Sauberkeit. Entwickelt einen Plan.","Wir könnten …","Ein möglicher Kompromiss wäre …"],
+[30,"Sollen hochbegabte Schülerinnen und Schüler spezielle Schulen besuchen?","Einerseits …, andererseits …","Meiner Meinung nach …","Ihr wollt ein großes multikulturelles Fest organisieren. Plant Programm, Aufgaben und Budget.","Ich schlage vor, dass wir …","Wer könnte … übernehmen?"],
+[31,"Ist gesunde Ernährung eine persönliche Entscheidung oder eine gesellschaftliche Verantwortung?","Ich bin der Auffassung, dass …","Ein wichtiger Aspekt ist …","In eurer Firma sollen Arbeitsplätze durch Automatisierung ersetzt werden. Findet einen fairen Plan.","Eine mögliche Lösung wäre …","Das könnte funktionieren, sofern …"],
+[32,"Sollte man die Nutzung künstlicher Intelligenz stärker regulieren?","Aus meiner Sicht …","Ein möglicher Kompromiss wäre …","In eurer Stadt gibt es Konflikte zwischen Autofahrern, Radfahrern und Fußgängern. Findet Lösungen.","Wir könnten …","Ein möglicher Kompromiss wäre …"],
+[33,"Sollte man den Datenschutz im Internet strenger kontrollieren?","Ich bin dafür, weil …","Allerdings …","Eine Gemeinde möchte mehr erneuerbare Energien nutzen, aber Anwohner sind dagegen. Findet einen Plan.","Ich schlage vor, dass wir …","Das wäre akzeptabel, weil …"],
+[34,"Sollte man Migration durch eine gemeinsame europäische Politik regeln?","Ich sehe das differenziert, weil …","Ein wichtiger Aspekt wäre …","Eine Schule möchte Mobbing wirksam reduzieren. Entwickelt konkrete Maßnahmen.","Wir könnten …","Ein möglicher Kompromiss wäre …"],
+[35,"Sollte man eine gemeinsame europäische Sprache fördern?","Meiner Meinung nach …","Allerdings …","Eine Stadt möchte den Tourismus fördern, ohne die Lebensqualität der Bewohner zu verschlechtern. Findet Lösungen.","Eine mögliche Lösung wäre …","Das könnte funktionieren, sofern …"],
+[36,"Sollte man den öffentlichen Nahverkehr kostenlos machen?","Ich bin dafür, weil …","Ein möglicher Nachteil wäre …","Eure Sprachschule möchte mehr Studierende gewinnen, hat aber ein kleines Budget. Plant Maßnahmen.","Wir könnten …","Ein sinnvoller Vorschlag wäre …"],
+[37,"Sollte man den Konsum von Fast Fashion stärker einschränken?","Ich finde das sinnvoll, weil …","Zum Beispiel …","In eurer Wohngemeinschaft gibt es Streit über die Nutzung der Waschmaschine. Findet eine faire Regelung.","Wir könnten …","Ein Mittelweg wäre …"],
+[38,"Sollte man den Umgang mit Alkohol und Drogen stärker regulieren?","Ich sehe das differenziert, weil …","Ein möglicher Ansatz wäre …","Euer Verein möchte mehr junge Mitglieder gewinnen. Entwickelt einen Plan.","Ich schlage vor, dass wir …","Das könnte funktionieren, weil …"],
+[39,"Sollte man den Einfluss reicher Menschen auf die Politik begrenzen?","Ich bin der Auffassung, dass …","Allerdings …","In eurem Büro werden wichtige E-Mails oft übersehen. Findet eine praktische Lösung.","Eine mögliche Lösung wäre …","Das hätte den Vorteil, dass …"],
+[40,"Sollte man mehr in erneuerbare Energien investieren?","Ich finde das notwendig, weil …","Zum Beispiel …","Eure Stadt möchte mehr Grünflächen schaffen, aber es fehlt Platz. Findet einen Kompromiss.","Wir könnten …","Ein möglicher Kompromiss wäre …"]
+];
 
-</div>
+const CRIT = [["ausdruck","Ausdrucksfähigkeit"],["aufgabe","Aufgabenbewältigung"],["formale","Formale Richtigkeit"],["aussprache","Aussprache und Intonation"]];
+const LEVELS = [["4","B2 erfüllt"],["3","Im Großen und Ganzen erfüllt"],["2","Kaum erfüllt"],["1","Nicht erfüllt"]];
+const KEY = "telc-b2-registro-v2";
+const TIEMPO = 300; // 5 min, tiempo de práctica por parte
+const CSV_HEAD = ["tipo","id","fecha","dia","parte","ausdruck","aufgabe","formale","aussprache","total","fortaleza","mejora","formulacion","duracion_seg","observador","texto"];
+
+let R = cargar();
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2,"0");
+const hoy = () => new Date().toISOString().slice(0,10);
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => Math.floor(s/60) + ":" + pad(s%60);
+function cargar(){ try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch(e){ return []; } }
+function guardarDatos(){ localStorage.setItem(KEY, JSON.stringify(R)); }
+const sesiones = () => R.filter(r => r.tipo === "sesion");
+
+/* ---------- Navegación ---------- */
+function mostrar(id){
+  $$(".view").forEach(v => v.classList.toggle("on", v.id === id));
+  $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
+  window.scrollTo(0,0);
+  if (id === "v-inicio") renderInicio();
+}
+
+/* ---------- Inicio ---------- */
+function renderInicio(){
+  const s = sesiones();
+  const dias = new Set(s.map(r => r.dia)).size;
+  $("#k-dias").textContent = dias;
+  $("#k-ses").textContent = s.length;
+  $("#k-niv").textContent = s.length ? (s.reduce((a,r)=>a+r.total,0)/s.length).toFixed(1) : "—";
+  $("#k-ult").textContent = s.length ? s.map(r=>r.fecha).sort().pop() : "—";
+  $("#b-dias").style.width = (dias/40*100) + "%";
+  $("#t-dias").textContent = s.length ? `${dias} de 40 días con al menos una sesión.` : "Aún no hay sesiones.";
+
+  const med = k => s.length ? s.reduce((a,r)=>a+r[k],0)/s.length : 0;
+  const crit = CRIT.map(([k,l]) => ({k,l,m:med(k)}));
+  $("#criterios").innerHTML = crit.map(c => `
+    <div class="crit"><span>${c.l}</span>
+      <div class="bar"><i style="width:${(c.m/4*100).toFixed(0)}%"></i></div>
+      <span>${s.length ? c.m.toFixed(1) : "—"}</span></div>`).join("");
+  if (s.length){
+    const peor = crit.reduce((a,b)=> b.m < a.m ? b : a);
+    $("#t-peor").textContent = `Criterio más débil: ${peor.l}. Empieza por ahí en la próxima sesión.`;
+  } else { $("#t-peor").textContent = ""; }
+
+  const nD = s.filter(r=>r.parte==="D").length, nP = s.filter(r=>r.parte==="P").length;
+  $("#n-d").textContent = nD; $("#n-p").textContent = nP;
+  $("#b-d").style.width = Math.min(nD/40*100,100) + "%";
+  $("#b-p").style.width = Math.min(nP/40*100,100) + "%";
+}
+
+/* ---------- Práctica ---------- */
+function partesHechas(day){
+  return ["D","P"].filter(p => sesiones().some(r => r.dia === day && r.parte === p)).length;
+}
+function pill(day){
+  const n = partesHechas(day);
+  return `<span class="pill ${n===2?'ok':n?'warn':''}">${n}/2</span>`;
+}
+function bloque(d, p){
+  const disc = p === "D";
+  const tema = disc ? d[1] : d[4];
+  const red = disc ? [d[2],d[3]] : [d[5],d[6]];
+  const etiq = disc ? "Teil 2 · Diskussion" : "Teil 3 · Gemeinsam etwas planen";
+  const opts = `<option value="">— elegir —</option>` + LEVELS.map(([v,t]) => `<option value="${v}">${v} · ${t}</option>`).join("");
+  return `
+  <div class="part ${disc?'disc':'plan'}" data-day="${d[0]}" data-parte="${p}" data-dur="0">
+    <span class="mini">${etiq} · 5 min</span>
+    <p class="topic">${esc(tema)}</p>
+    <div class="chips">${red.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+    <div class="timer">
+      <button class="small ghost" data-act="timer" data-sec="${TIEMPO}">▶ 5:00</button>
+      <span class="tlabel"></span>
+    </div>
+    <div class="form">
+      <div class="grid2">
+        ${CRIT.map(([k,l]) => `<label>${l}<select name="${k}">${opts}</select></label>`).join("")}
+      </div>
+      <label>Fortaleza<input name="fortaleza"></label>
+      <label>Mejora<input name="mejora"></label>
+      <label>Formulación concreta para la próxima vez<input name="formulacion"></label>
+      <label>Observación<textarea name="texto" rows="2"></textarea></label>
+      <label>Quién observa<input name="observador" class="obs"></label>
+      <div><button class="primary" data-act="guardar">Guardar evaluación</button></div>
+      <p class="msg"></p>
+    </div>
+  </div>`;
+}
+function renderPractica(){
+  $("#lista").innerHTML = DAYS.map(d => `
+    <details class="day" data-day="${d[0]}">
+      <summary><span class="tag">TAG ${pad(d[0])}</span><span class="dt">${esc(d[1])}</span><span class="pill-wrap">${pill(d[0])}</span></summary>
+      ${bloque(d,"D")}${bloque(d,"P")}
+    </details>`).join("");
+  $$("#lista .obs").forEach(i => i.value = localStorage.getItem("telc-b2-obs") || "");
+}
+function actualizarPill(day){
+  const el = document.querySelector(`details.day[data-day="${day}"] .pill-wrap`);
+  if (el) el.innerHTML = pill(day);
+}
+function toggleTimer(btn){
+  const blk = btn.closest(".part");
+  const sec = +btn.dataset.sec;
+  const lab = blk.querySelector(".tlabel");
+  if (blk._t){ parar(blk, btn, false); return; }
+  blk._inicio = Date.now();
+  let left = sec;
+  lab.textContent = fmt(left);
+  btn.textContent = "■ Parar";
+  blk._t = setInterval(() => {
+    left--;
+    lab.textContent = left > 0 ? fmt(left) : "¡Tiempo!";
+    if (left <= 0) parar(blk, btn, true);
+  }, 1000);
+}
+function parar(blk, btn, fin){
+  clearInterval(blk._t); blk._t = null;
+  const sec = +btn.dataset.sec;
+  const usado = Math.min(sec, Math.round((Date.now() - blk._inicio)/1000));
+  blk.dataset.dur = usado;
+  btn.textContent = "▶ 5:00";
+  blk.querySelector(".tlabel").textContent = fin ? "Tiempo usado: 5:00" : "Tiempo usado: " + fmt(usado);
+}
+function guardarEvaluacion(blk){
+  const v = name => blk.querySelector(`[name="${name}"]`).value.trim();
+  const niveles = CRIT.map(([k]) => blk.querySelector(`[name="${k}"]`).value);
+  const msg = blk.querySelector(".msg");
+  if (niveles.some(x => !x)){ msg.style.color = "var(--bad)"; msg.textContent = "Elige un nivel en los cuatro criterios."; return; }
+  const n = niveles.map(Number);
+  const reg = {
+    tipo:"sesion", id:uid(), fecha:hoy(), dia:+blk.dataset.day, parte:blk.dataset.parte,
+    ausdruck:n[0], aufgabe:n[1], formale:n[2], aussprache:n[3], total:n.reduce((a,b)=>a+b,0),
+    fortaleza:v("fortaleza"), mejora:v("mejora"), formulacion:v("formulacion"),
+    duracion:+blk.dataset.dur || 0, observador:v("observador"), texto:v("texto")
+  };
+  R.push(reg); guardarDatos();
+  if (reg.observador) localStorage.setItem("telc-b2-obs", reg.observador);
+  blk.querySelectorAll("select").forEach(s => s.value = "");
+  blk.querySelectorAll("input[name=fortaleza],input[name=mejora],input[name=formulacion],textarea").forEach(i => i.value = "");
+  blk.dataset.dur = 0; blk.querySelector(".tlabel").textContent = "";
+  msg.style.color = "var(--ok)"; msg.textContent = `Guardado · total ${reg.total}/16.`;
+  actualizarPill(reg.dia);
+}
+
+/* ---------- Registro ---------- */
+function renderRegistro(){
+  const s = sesiones().slice().sort((a,b)=> (b.fecha+b.id).localeCompare(a.fecha+a.id));
+  $("#tabla").innerHTML = s.map(r => `
+    <tr>
+      <td>${r.fecha}</td><td>${r.dia}</td><td>${r.parte==="D"?"Teil 2":"Teil 3"}</td>
+      <td>${r.total}/16</td><td>${esc(r.mejora)}</td><td>${esc(r.observador)}</td>
+      <td><button class="small danger" data-act="borrar" data-id="${r.id}">Borrar</button></td>
+    </tr>`).join("");
+  $("#vacio-reg").textContent = s.length ? `${s.length} sesiones registradas.` : "Aún no hay sesiones. Guarda una evaluación en Práctica.";
+}
+const csvCelda = x => `"${String(x ?? "").replace(/"/g,'""')}"`;
+function exportarCSV(){
+  const filas = R.slice().sort((a,b)=> (a.fecha+a.id).localeCompare(b.fecha+b.id)).map(r => [
+    r.tipo, r.id, r.fecha, r.dia ?? "", r.parte ?? "", r.ausdruck ?? "", r.aufgabe ?? "", r.formale ?? "", r.aussprache ?? "",
+    r.total ?? "", r.fortaleza ?? "", r.mejora ?? "", r.formulacion ?? "", r.duracion ?? "", r.observador ?? "", r.texto ?? ""
+  ].map(csvCelda).join(";"));
+  const texto = "﻿" + [CSV_HEAD.join(";"), ...filas].join("\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([texto], {type:"text/csv;charset=utf-8"}));
+  a.download = `registro-practicas-${hoy()}.csv`;
+  a.click();
+  $("#msg-reg").textContent = `Exportado: ${R.length} registros.`;
+}
+function parseCSV(t){
+  const filas = []; let fila = [], campo = "", q = false;
+  for (let i = 0; i < t.length; i++){
+    const c = t[i];
+    if (q){
+      if (c === '"' && t[i+1] === '"'){ campo += '"'; i++; }
+      else if (c === '"') q = false;
+      else campo += c;
+    } else if (c === '"') q = true;
+    else if (c === ";"){ fila.push(campo); campo = ""; }
+    else if (c === "\n" || c === "\r"){
+      if (c === "\r" && t[i+1] === "\n") i++;
+      fila.push(campo); filas.push(fila); fila = []; campo = "";
+    } else campo += c;
+  }
+  if (campo || fila.length){ fila.push(campo); filas.push(fila); }
+  return filas.filter(f => f.length > 1 || (f[0] || "").trim() !== "");
+}
+function importarCSV(file){
+  const lector = new FileReader();
+  lector.onload = () => {
+    const filas = parseCSV(String(lector.result).replace(/^﻿/, ""));
+    const cab = filas.shift() || [];
+    const ids = new Set(R.map(r => r.id));
+    let nuevos = 0;
+    filas.forEach(f => {
+      const o = {}; cab.forEach((k,i) => o[k] = f[i] ?? "");
+      if (!o.id || ids.has(o.id)) return;
+      const r = {tipo:o.tipo, id:o.id, fecha:o.fecha, texto:o.texto, observador:o.observador};
+      if (o.tipo === "sesion"){
+        Object.assign(r, {dia:+o.dia, parte:o.parte, ausdruck:+o.ausdruck, aufgabe:+o.aufgabe, formale:+o.formale,
+          aussprache:+o.aussprache, total:+o.total, fortaleza:o.fortaleza, mejora:o.mejora, formulacion:o.formulacion, duracion:+o.duracion_seg||0});
+      } else {
+        Object.assign(r, {dia:o.dia === "" ? 0 : +o.dia, parte:o.parte});
+      }
+      R.push(r); ids.add(o.id); nuevos++;
+    });
+    guardarDatos();
+    $("#msg-reg").textContent = `Importados ${nuevos} registros nuevos.`;
+    renderRegistro(); DAYS.forEach(d => actualizarPill(d[0]));
+  };
+  lector.readAsText(file, "UTF-8");
+}
+
+/* ---------- Notas ---------- */
+function llenarDias(){
+  $("#n-dia").innerHTML = `<option value="0">General</option>` + DAYS.map(d => `<option value="${d[0]}">TAG ${pad(d[0])}</option>`).join("");
+  $("#n-obs").value = localStorage.getItem("telc-b2-obs") || "";
+}
+function renderNotas(){
+  const notas = R.filter(r => r.tipo === "nota").sort((a,b)=> (b.fecha+b.id).localeCompare(a.fecha+a.id));
+  const parteTxt = {D:"Teil 2",P:"Teil 3",G:"General"};
+  $("#lista-notas").innerHTML = notas.map(n => `
+    <div class="card">
+      <div class="note">${n.fecha} · ${n.dia ? "TAG " + pad(n.dia) : "General"} · ${parteTxt[n.parte] || ""} · ${esc(n.observador)}</div>
+      <p style="margin:6px 0 8px;white-space:pre-wrap">${esc(n.texto)}</p>
+      <button class="small danger" data-act="borrar" data-id="${n.id}">Borrar</button>
+    </div>`).join("") || `<p class="note">Aún no hay notas.</p>`;
+}
+function guardarNota(){
+  const texto = $("#n-texto").value.trim();
+  if (!texto){ $("#msg-nota").style.color = "var(--bad)"; $("#msg-nota").textContent = "Escribe una observación."; return; }
+  const obs = $("#n-obs").value.trim();
+  R.push({tipo:"nota", id:uid(), fecha:hoy(), dia:+$("#n-dia").value, parte:$("#n-parte").value, observador:obs, texto});
+  if (obs) localStorage.setItem("telc-b2-obs", obs);
+  guardarDatos();
+  $("#n-texto").value = "";
+  $("#msg-nota").style.color = "var(--ok)"; $("#msg-nota").textContent = "Nota guardada.";
+  renderNotas();
+}
+function borrar(id){
+  if (!confirm("¿Borrar este registro?")) return;
+  R = R.filter(r => r.id !== id); guardarDatos();
+  renderRegistro(); renderNotas(); DAYS.forEach(d => actualizarPill(d[0]));
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", e => {
+  const tab = e.target.closest("nav.tabs button");
+  if (tab) return mostrar(tab.dataset.v);
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  switch (b.dataset.act){
+    case "timer": return toggleTimer(b);
+    case "guardar": return guardarEvaluacion(b.closest(".part"));
+    case "guardar-nota": return guardarNota();
+    case "borrar": return borrar(b.dataset.id);
+    case "export": return exportarCSV();
+    case "import": return $("#file").click();
+  }
+});
+$("#file").addEventListener("change", e => { if (e.target.files[0]) importarCSV(e.target.files[0]); e.target.value = ""; });
+
+renderPractica(); llenarDias(); renderRegistro(); renderNotas(); renderInicio();
+</script>
 </body>
 </html>

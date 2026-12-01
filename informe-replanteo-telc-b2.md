@@ -60,31 +60,25 @@ Fuentes consultadas:
 - telc, Übungstest 1 Deutsch B2 (shop.telc.net, 2019)
 - telc, Prüfungstraining telc Deutsch B2, Probekapitel (telc.net)
 
-## 6. Replanteo en dos fases (máximo permitido)
+## 6. Decisiones tomadas
 
-### Fase A: trazabilidad (una sola entrega)
+1. Las prácticas son las de telc (no las de terminal).
+2. Se usan los tiempos oficiales de práctica: 5 minutos por parte para Teil 2 (Diskussion) y Teil 3 (Gemeinsam etwas planen).
+3. Teil 1 («Über Erfahrungen sprechen») no entra en la app; se practica aparte.
 
-Objetivo: que cada práctica quede registrada sin instalar nada.
+## 7. Qué se aplicó en esta versión
 
-- Añadir a la tarjeta un bloque de registro con fecha, duración, nivel por criterio, fortaleza, mejora y formulación.
-- Guardar automáticamente en el navegador (localStorage) y exportar un `registro-practicas.csv` que se guarda en la carpeta `Mündlichenpro/` del Mac. iCloud lo sincroniza.
-- Esquema del CSV:
+- **Registro (trazabilidad).** Cada evaluación se guarda en el navegador y se exporta a CSV con fecha, día, parte, nivel por criterio, total, fortaleza, mejora, formulación, duración, quién observa y observación. Los CSV se pueden importar de nuevo, así que el registro puede pasar entre el iPhone y el Mac.
+- **Temporizador de 5 minutos** por parte, con el tiempo realmente usado guardado en el registro.
+- **Escala única** de cuatro niveles (4 = B2 erfüllt … 1 = Nicht erfüllt). Puntuación interna de entrenamiento, sobre 16 por sesión. Ya no hay 7/7/7/4 ni «/ 22» ni «/ 66» en la app.
+- **Notas del observador** en pestaña propia: día, parte y texto libre con el nombre de quien observa.
+- **Inicio** con progreso de los 40 días, nivel medio, criterio más débil y sesiones por parte.
+- **Teil 3** renombrada de «Problemlösung» a «Gemeinsam etwas planen». Los textos de tareas se mantienen, pero conviene revisarlos.
+- **Typo** «einschranken» corregido en el análisis.
 
-```
-fecha;dia;parte;tema;ausdruck;aufgabe;formale;aussprache;nivel_global;fortaleza;mejora;formulacion;duracion_seg
-```
+## 8. Pendiente
 
-- Corregir nombres de archivo, typos y totales de la rúbrica.
-
-### Fase B: contenido (una sola entrega)
-
-- Añadir Teil 1 «Über Erfahrungen sprechen» (propuesta: 10 temas con preguntas de experiencia).
-- Unificar tiempos y nombres según la guía oficial vigente.
-- Recalcular la puntuación con una sola escala.
-- Volcar las rúbricas al HTML o enlazarlas.
-
-## 7. Decisiones pendientes
-
-1. ¿Confirmas que «las prácticas» son las de telc y no las de terminal (`Proyectos_Claud/Practica_Terminal`)?
-2. ¿Se mantienen 60–90 s para Diskussion o se usan los tiempos oficiales?
-3. ¿Quieres que Teil 1 se añada como parte nueva o sustituya a parte del contenido actual?
+1. **Teil 3 con tareas de conflicto.** Unas 24 de las 40 tareas son «Findet eine Lösung» (resolver un conflicto). El examen oficial pide planear algo en conjunto. Hay que reequilibrar.
+2. **Criterios oficiales.** No he verificado los cuatro criterios ni su ponderación contra el documento oficial de telc. La escala interna no debe presentarse como puntuación oficial.
+3. **Tiempo de preparación.** En el examen hay 20 minutos de preparación; en la app no hay preparación guiada.
+4. **Pruebas en navegador.** He comprobado la sintaxis del JavaScript, pero no he probado la app en iPhone ni en Safari. Hay que probar guardar, exportar e importar antes de usarla para evaluar.
