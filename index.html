@@ -77,15 +77,60 @@ nav.tabs button.on{color:var(--blue);background:#eef4ff}
 #welcome button{opacity:0;transition:opacity .7s ease .9s;padding:12px 28px;border-radius:99px;font-weight:700}
 #welcome button.in{opacity:1}
 @media (prefers-reduced-motion:reduce){#welcome,#welcome *{transition:none!important}}
+
+/* Carrusel */
+#v-practica{margin-inline:-14px}
+#v-practica>h2,#v-practica>.note{margin-inline:14px}
+.counter{text-align:center;font-weight:800;font-variant-numeric:tabular-nums;color:var(--mut);margin:6px 0 2px;letter-spacing:.04em}
+.rail{--cw:min(74vw,290px);display:flex;gap:14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:18px calc(50% - var(--cw)/2) 22px;scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.dcard{flex:0 0 var(--cw);height:min(62dvh,430px);scroll-snap-align:center;scroll-snap-stop:always;border:0;border-radius:26px;padding:16px;display:flex;flex-direction:column;align-items:stretch;text-align:left;color:var(--ink);box-shadow:0 10px 26px rgba(16,32,58,.16);position:relative;overflow:hidden;transition:transform .25s ease,opacity .25s ease;-webkit-tap-highlight-color:transparent}
+.dcard .dtag{font-size:12px;font-weight:900;letter-spacing:.08em;background:rgba(255,255,255,.75);border-radius:99px;padding:5px 10px;align-self:flex-start}
+.dcard .dimg{flex:1;display:grid;place-items:center;font-size:clamp(76px,22vw,110px);filter:drop-shadow(0 8px 10px rgba(16,32,58,.18))}
+.dcard .dtopic{font-size:16px;font-weight:800;line-height:1.3;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dcard .dfoot{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:rgba(16,32,58,.7)}
+.dcard .dprog{background:rgba(255,255,255,.8);border-radius:99px;padding:4px 9px}
+.dcard::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.45) 50%,transparent 60%);transform:translateX(-120%);pointer-events:none}
+.dcard.centro::after{animation:shine 3.2s ease-in-out infinite 1s}
+@keyframes shine{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* Reveal estilo Pokémon GO */
+#burst{position:fixed;inset:0;z-index:90;display:none;place-items:center;background:radial-gradient(circle at 50% 50%,#1b2c5a 0%,#0a1330 70%);overflow:hidden}
+#burst.on{display:grid;animation:bfade .25s ease}
+@keyframes bfade{from{opacity:0}to{opacity:1}}
+#burst .rays{position:absolute;width:220vmax;height:220vmax;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.22) 0 7deg,transparent 7deg 20deg);animation:spin 5s linear infinite;-webkit-mask-image:radial-gradient(circle,#000 0,transparent 55%);mask-image:radial-gradient(circle,#000 0,transparent 55%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#burst .ring{position:absolute;width:60px;height:60px;border-radius:50%;border:4px solid rgba(255,255,255,.85);opacity:0}
+#burst.on .ring{animation:ring 1s ease-out forwards}
+#burst.on .ring.r2{animation-delay:.18s}
+@keyframes ring{0%{transform:scale(.4);opacity:.95}100%{transform:scale(9);opacity:0}}
+#burst .orb{position:relative;font-size:112px;transform:scale(0);filter:drop-shadow(0 0 28px rgba(255,255,255,.9))}
+#burst.on .orb{animation:pop .85s cubic-bezier(.2,1.4,.4,1) .12s forwards}
+@keyframes pop{0%{transform:scale(0) rotate(-25deg)}60%{transform:scale(1.35) rotate(8deg)}100%{transform:scale(1) rotate(0)}}
+#burst .lbl{position:absolute;bottom:22%;color:#fff;font-weight:900;font-size:22px;letter-spacing:.14em;opacity:0}
+#burst.on .lbl{animation:lbl .5s ease .5s forwards}
+@keyframes lbl{to{opacity:1}}
+#burst .flash{position:absolute;inset:0;background:#fff;opacity:0}
+#burst.on .flash{animation:flash .9s ease .75s}
+@keyframes flash{0%{opacity:0}35%{opacity:.9}100%{opacity:0}}
+/* Hoja de actividad */
+#sheet{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);visibility:hidden;transition:transform .45s cubic-bezier(.2,.9,.3,1),visibility .45s}
+#sheet.on{transform:none;visibility:visible}
+#sheet .sh-head{display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;background:#fff;border-bottom:1px solid var(--line)}
+#sheet .sh-close{width:40px;height:40px;border-radius:50%;padding:0;font-size:18px;flex:0 0 auto}
+#sheet .sh-title{font-weight:800;font-size:15px;line-height:1.25}
+#sheet .sh-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 12px calc(28px + env(safe-area-inset-bottom))}
+#sheet .part{border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}
+@media (prefers-reduced-motion:reduce){#burst *,.dcard::after{animation:none!important}}
 </style>
 </head>
 <body>
-<div id="welcome" role="dialog" aria-label="Bienvenida">
-  <div class="w-word" id="w-word">Welcome</div>
+<div id="welcome" role="dialog" aria-label="Willkommen">
+  <div class="w-word" id="w-word">Willkommen</div>
   <div class="w-name" id="w-name">Alexa</div>
-  <div class="w-sub" id="w-sub">Práctica telc B2 · Mündlicher Ausdruck</div>
-  <button class="primary" id="w-go">Empezar</button>
+  <button class="primary" id="w-go">Los geht’s</button>
 </div>
+<div id="burst" aria-hidden="true"><div class="rays"></div><div class="ring"></div><div class="ring r2"></div><div class="orb"></div><div class="lbl"></div><div class="flash"></div></div>
+<div id="sheet" role="dialog" aria-modal="true"><div class="sh-head"><button class="sh-close ghost" id="sh-close" aria-label="Schließen">✕</button><div class="sh-title" id="sh-title"></div></div><div class="sh-body" id="sh-body"></div></div>
 <header>
   <h1>Práctica telc B2 · Mündlicher Ausdruck</h1>
   <p>Teil 2 Diskussion · Teil 3 Gemeinsam etwas planen · tiempos oficiales de práctica: 5 min por parte</p>
@@ -120,8 +165,9 @@ nav.tabs button.on{color:var(--blue);background:#eef4ff}
 
   <section id="v-practica" class="view">
     <h2>40 días · Teil 2 y Teil 3</h2>
-    <p class="note">Abre un día, practica cada parte con su temporizador y guarda la evaluación. Cada guardado queda en el registro.</p>
-    <div id="lista"></div>
+    <p class="note">Desliza para elegir el día y toca la tarjeta para abrir la actividad.</p>
+    <div class="counter" id="counter">TAG 01 / 40</div>
+    <div class="rail" id="rail"></div>
   </section>
 
   <section id="v-registro" class="view">
@@ -243,6 +289,7 @@ function mostrar(id){
   $$("nav.tabs button").forEach(b => b.classList.toggle("on", b.dataset.v === id));
   window.scrollTo(0,0);
   if (id === "v-inicio") renderInicio();
+  if (id === "v-practica") requestAnimationFrame(efectoRail);
 }
 
 /* ---------- Inicio ---------- */
@@ -274,12 +321,9 @@ function renderInicio(){
 }
 
 /* ---------- Práctica ---------- */
+const EMOJI = ["🚲","⏰","🥗","🏃","🛒","🐶","📚","📱","☕","🌳","🚌","💬","🏫","🏠","📅","🌱","🥩","💄","🚭","👜","💶","💊","🎮","🤖","🌍","🚗","✈️","⚖️","👴","🎓","🍎","🧠","🔒","🇪🇺","🗣️","🚇","👕","🍺","🏛️","☀️"];
 function partesHechas(day){
   return ["D","P"].filter(p => sesiones().some(r => r.dia === day && r.parte === p)).length;
-}
-function pill(day){
-  const n = partesHechas(day);
-  return `<span class="pill ${n===2?'ok':n?'warn':''}">${n}/2</span>`;
 }
 function bloque(d, p){
   const disc = p === "D";
@@ -311,17 +355,66 @@ function bloque(d, p){
   </div>`;
 }
 function renderPractica(){
-  $("#lista").innerHTML = DAYS.map(d => `
-    <details class="day" data-day="${d[0]}">
-      <summary><span class="tag">TAG ${pad(d[0])}</span><span class="dt">${esc(d[1])}</span><span class="pill-wrap">${pill(d[0])}</span></summary>
-      ${bloque(d,"D")}${bloque(d,"P")}
-    </details>`).join("");
-  $$("#lista .obs").forEach(i => i.value = localStorage.getItem("telc-b2-obs") || "");
+  $("#rail").innerHTML = DAYS.map((d,i) => {
+    const h = (d[0]*37) % 360;
+    return `<button class="dcard" data-n="${d[0]}" style="background:linear-gradient(160deg,hsl(${h} 85% 93%),hsl(${(h+45)%360} 80% 80%))" aria-label="Tag ${d[0]}: ${esc(d[1])}">
+      <span class="dtag">TAG ${pad(d[0])}</span>
+      <span class="dimg" aria-hidden="true">${EMOJI[i]}</span>
+      <span class="dtopic">${esc(d[1])}</span>
+      <span class="dfoot"><span>Toca para abrir</span><span class="dprog">${partesHechas(d[0])}/2</span></span>
+    </button>`;
+  }).join("");
+  efectoRail();
 }
 function actualizarPill(day){
-  const el = document.querySelector(`details.day[data-day="${day}"] .pill-wrap`);
-  if (el) el.innerHTML = pill(day);
+  const el = document.querySelector(`.dcard[data-n="${day}"] .dprog`);
+  if (el) el.textContent = partesHechas(day) + "/2";
 }
+let railTick = false;
+function efectoRail(){
+  const rail = $("#rail"); if (!rail) return;
+  const c = rail.getBoundingClientRect(); const mid = c.left + c.width/2;
+  let best = null, bd = 1e9;
+  rail.querySelectorAll(".dcard").forEach(card => {
+    const r = card.getBoundingClientRect();
+    const dist = Math.abs(r.left + r.width/2 - mid);
+    const k = Math.min(dist / (c.width*0.6), 1);
+    card.style.transform = `scale(${(1 - k*0.12).toFixed(3)})`;
+    card.style.opacity = (1 - k*0.35).toFixed(2);
+    card.classList.remove("centro");
+    if (dist < bd){ bd = dist; best = card; }
+  });
+  if (best){ best.classList.add("centro"); $("#counter").textContent = "TAG " + pad(+best.dataset.n) + " / 40"; }
+}
+function abrirDia(n){
+  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reducir){ abrirHoja(n); return; }
+  const b = $("#burst");
+  b.querySelector(".orb").textContent = EMOJI[n-1];
+  b.querySelector(".lbl").textContent = "TAG " + pad(n);
+  b.classList.remove("on"); void b.offsetWidth; b.classList.add("on");
+  setTimeout(() => { abrirHoja(n); setTimeout(() => b.classList.remove("on"), 350); }, 1050);
+}
+function abrirHoja(n){
+  const d = DAYS[n-1];
+  $("#sh-title").textContent = "TAG " + pad(n) + " · " + d[1];
+  $("#sh-body").innerHTML = bloque(d,"D") + bloque(d,"P");
+  const obs = localStorage.getItem("telc-b2-obs") || "";
+  $("#sh-body").querySelectorAll(".obs").forEach(i => i.value = obs);
+  $("#sh-body").scrollTop = 0;
+  $("#sheet").classList.add("on");
+  document.body.style.overflow = "hidden";
+}
+function cerrarHoja(){
+  $$("#sh-body .part").forEach(b => { if (b._t){ clearInterval(b._t); b._t = null; } });
+  $("#sheet").classList.remove("on");
+  document.body.style.overflow = "";
+}
+$("#rail").addEventListener("scroll", () => { if (railTick) return; railTick = true; requestAnimationFrame(() => { efectoRail(); railTick = false; }); }, {passive:true});
+$("#rail").addEventListener("click", e => { const c = e.target.closest(".dcard"); if (c) abrirDia(+c.dataset.n); });
+$("#sh-close").addEventListener("click", cerrarHoja);
+document.addEventListener("keydown", e => { if (e.key === "Escape") cerrarHoja(); });
+window.addEventListener("resize", efectoRail);
 function toggleTimer(btn){
   const blk = btn.closest(".part");
   const sec = +btn.dataset.sec;
@@ -485,33 +578,18 @@ $("#file").addEventListener("change", e => { if (e.target.files[0]) importarCSV(
 
 renderPractica(); llenarDias(); renderRegistro(); renderNotas(); renderInicio();
 
-/* ---------- Bienvenida ---------- */
+/* ---------- Willkommen ---------- */
 (function(){
   const w = document.getElementById("welcome");
   let visto = false;
   try { visto = sessionStorage.getItem("telc-b2-welcome") === "1"; } catch(e){}
   if (visto){ w.remove(); return; }
-  const palabras = ["Welcome","Willkommen","Bienvenida","Bienvenue","Benvenuta"];
-  const word = document.getElementById("w-word");
-  const reducir = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  let i = 0, ciclo = null;
-  function final(){
-    clearInterval(ciclo);
-    word.classList.remove("fade"); word.textContent = "Welcome";
-    ["w-name","w-sub","w-go"].forEach(id => document.getElementById(id).classList.add("in"));
-  }
   function entrar(){
     try { sessionStorage.setItem("telc-b2-welcome","1"); } catch(e){}
     w.classList.add("out"); setTimeout(() => w.remove(), 700);
   }
   document.getElementById("w-go").addEventListener("click", entrar);
-  if (reducir){ final(); return; }
-  ciclo = setInterval(() => {
-    i++;
-    if (i >= palabras.length){ final(); return; }
-    word.classList.add("fade");
-    setTimeout(() => { word.textContent = palabras[i]; word.classList.remove("fade"); }, 450);
-  }, 1100);
+  setTimeout(() => { ["w-name","w-go"].forEach(id => document.getElementById(id).classList.add("in")); }, 350);
 })();
 </script>
 </body>
